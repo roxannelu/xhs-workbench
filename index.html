@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF2442">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小红书创作台">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF2442'/%3E%3Cpath d='M11.5 9.5l3 7.8-3 7.8 2.4 1 5.6-8.8-5.6-8.8-2.4 1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>小红书创作工作台</title>
+<style>
+:root{
+  --red:#FF2442; --red-2:#FF5A72; --red-bg:#FFF0F2;
+  --orange:#FF7A45; --orange-bg:#FFF4EC;
+  --green:#00B578; --green-bg:#E9FAF4;
+  --blue:#4E7FFF; --blue-bg:#EEF3FF;
+  --purple:#8B5CF6; --purple-bg:#F4EFFF;
+  --bg:#F7F8FA; --card:#FFFFFF;
+  --text:#1F2329; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#ECEEF2; --radius:14px;
+  --shadow:0 1px 4px rgba(31,35,41,.05), 0 4px 16px rgba(31,35,41,.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); font-size:15px; line-height:1.6;
+  padding-bottom:76px;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:#fff;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:64px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#D8DBE0;border-radius:3px}
+
+/* ===== Header ===== */
+header{
+  background:linear-gradient(135deg,#FF2442 0%,#FF5A72 60%,#FF7A45 100%);
+  color:#fff; position:sticky; top:0; z-index:50;
+  box-shadow:0 2px 12px rgba(255,36,66,.25);
+}
+.hd-inner{max-width:1120px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:.5px}
+.logo svg{flex:none}
+.hd-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 16px;border-radius:11px;font-size:14px;font-weight:600;
+  transition:all .15s;white-space:nowrap;user-select:none;
+}
+.btn svg{flex:none}
+.btn:active{transform:scale(.96)}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:#FFF3F4}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#E61E3A}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#009E6B}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#3E6DE8}
+.btn-soft{background:var(--red-bg);color:var(--red)}
+.btn-soft:hover{background:#FFE4E8}
+.btn-gray{background:#F1F2F4;color:var(--text-2)}
+.btn-gray:hover{background:#E6E8EB}
+.btn-sm{min-height:38px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn-xs{min-height:30px;padding:0 9px;font-size:12px;border-radius:8px}
+.btn-danger{background:#FFF0F0;color:#D92E3D}
+.btn-danger:hover{background:#FFE0E0}
+
+/* ===== Backup tip ===== */
+.tipbar{
+  max-width:1120px;margin:12px auto 0;padding:10px 16px;border-radius:var(--radius);
+  background:#FFF8E6;border:1px solid #FFE3A3;color:#8A5B00;font-size:13.5px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.tipbar button{margin-left:auto}
+
+/* ===== Main ===== */
+main{max-width:1120px;margin:0 auto;padding:16px 16px 24px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-h h2{font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card-h h2 svg{flex:none}
+.card-h .sub{font-size:12.5px;color:var(--text-3);font-weight:400}
+.card-h .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ===== Today ===== */
+.today{background:linear-gradient(135deg,#fff 0%,#FFF7F8 100%);border:1px solid #FFE0E6}
+.today .card-h{border-bottom:1px dashed #F3E0E3;padding-bottom:10px}
+.td-item{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;
+  background:#FAFBFC;margin-bottom:8px;flex-wrap:wrap;
+}
+.td-item:last-child{margin-bottom:0}
+.td-item.overdue{background:var(--red-bg);border:1px solid #FFD6DC}
+.td-tag{flex:none;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+.td-tag.over{background:var(--red);color:#fff}
+.td-tag.today{background:var(--orange);color:#fff}
+.td-tag.soft{background:var(--purple-bg);color:var(--purple)}
+.td-info{flex:1;min-width:200px}
+.td-title{font-weight:600;font-size:14.5px}
+.td-meta{font-size:12.5px;color:var(--text-2);margin-top:1px}
+.td-item.overdue .td-title{color:#C81E35}
+.td-btn{display:flex;gap:6px;margin-left:auto}
+.empty{text-align:center;color:var(--text-3);font-size:13.5px;padding:18px 0}
+
+/* ===== Tabs ===== */
+.tabs{display:flex;gap:6px;margin:0 0 16px;background:var(--card);border-radius:12px;padding:6px;box-shadow:var(--shadow);flex-wrap:wrap}
+.tab{
+  flex:1;min-width:88px;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--text-2);transition:all .15s;
+}
+.tab svg{flex:none}
+.tab:hover{background:#F5F6F8}
+.tab.active{background:var(--red);color:#fff;box-shadow:0 3px 8px rgba(255,36,66,.3)}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Forms ===== */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.form-row .btn{margin-left:auto}
+label.f{font-size:12.5px;color:var(--text-2);display:block;margin-bottom:4px;font-weight:600}
+
+/* ===== Hotspots ===== */
+.hot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.hot-item{
+  border:1px solid var(--border);border-radius:12px;padding:13px 14px;background:#fff;
+  display:flex;gap:10px;align-items:flex-start;transition:all .15s;
+}
+.hot-item:hover{border-color:#FFC9D1;box-shadow:var(--shadow)}
+.hot-rank{flex:none;font-size:16px;font-weight:800;color:var(--text-3);width:26px;text-align:center;line-height:1.2}
+.hot-rank.top{color:var(--red)}
+.hot-body{flex:1;min-width:0}
+.hot-title{font-weight:600;font-size:14.5px;line-height:1.5}
+.hot-tags{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:#F2F3F5;color:var(--text-2)}
+.chip.red{background:var(--red-bg);color:var(--red)}
+.chip.blue{background:var(--blue-bg);color:var(--blue)}
+.chip.green{background:var(--green-bg);color:var(--green)}
+.chip.orange{background:var(--orange-bg);color:var(--orange)}
+.trend{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700}
+.trend.up{color:var(--red)}
+.trend.flat{color:var(--text-3)}
+.trend.down{color:var(--green)}
+.hot-actions{margin-top:9px;display:flex;gap:6px}
+
+/* ===== Ideas ===== */
+.idea-list{display:flex;flex-direction:column;gap:9px}
+.idea-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:#fff;flex-wrap:wrap}
+.idea-item:hover{border-color:#C9D8FF}
+.idea-icon{flex:none;width:36px;height:36px;border-radius:10px;background:var(--purple-bg);color:var(--purple);display:flex;align-items:center;justify-content:center}
+.idea-main{flex:1;min-width:200px}
+.idea-title{font-weight:600;font-size:14.5px}
+.idea-meta{font-size:12px;color:var(--text-2);margin-top:2px}
+.idea-meta b{color:var(--purple);font-weight:600}
+.idea-actions{display:flex;gap:6px;margin-left:auto}
+
+/* ===== Kanban ===== */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kan-col{background:#F3F4F6;border-radius:12px;padding:10px;min-height:120px}
+.kan-head{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;font-size:13.5px;font-weight:700}
+.kan-dot{width:9px;height:9px;border-radius:50%}
+.kan-count{margin-left:auto;background:#fff;border-radius:20px;padding:1px 9px;font-size:12px;color:var(--text-2)}
+.kan-card{
+  background:#fff;border-radius:10px;padding:11px 12px;margin-bottom:9px;box-shadow:0 1px 3px rgba(0,0,0,.05);
+  position:relative;border-left:3px solid transparent;
+}
+.kan-card.p0{border-left-color:var(--text-3)}
+.kan-card.p1{border-left-color:var(--blue)}
+.kan-card.p2{border-left-color:var(--orange)}
+.kan-card.p3{border-left-color:var(--green)}
+.kan-card.overdue{border-left-color:var(--red);background:#FFF7F7}
+.kan-title{font-size:13.5px;font-weight:600;line-height:1.5;margin-bottom:7px}
+.kan-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:var(--text-2)}
+.pr{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:5px}
+.pr.high{background:var(--red-bg);color:var(--red)}
+.pr.mid{background:var(--orange-bg);color:var(--orange)}
+.pr.low{background:#F2F3F5;color:var(--text-2)}
+.due{display:inline-flex;align-items:center;gap:3px}
+.due.late{color:var(--red);font-weight:700}
+.due.today{color:var(--orange);font-weight:700}
+.kan-actions{display:flex;gap:4px;margin-top:9px;flex-wrap:wrap}
+.icon-btn{
+  width:34px;height:34px;border-radius:8px;background:#F4F5F7;display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .12s;
+}
+.icon-btn:hover{background:#E9EBEE;color:var(--text)}
+.icon-btn.red:hover{background:var(--red);color:#fff}
+.icon-btn.green:hover{background:var(--green);color:#fff}
+.icon-btn.blue:hover{background:var(--blue);color:#fff}
+.stage-btn{min-height:32px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;background:#F4F5F7;color:var(--text-2)}
+.stage-btn:hover{background:#E9EBEE}
+.stage-btn.green:hover{background:var(--green);color:#fff}
+
+/* ===== Posts table ===== */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{background:#FAFBFC;font-size:12.5px;color:var(--text-2);font-weight:600;text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 13px;border-bottom:1px solid #F5F6F8;font-size:13.5px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFBFC}
+.st-badge{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px}
+.st-ok{background:var(--green-bg);color:var(--green)}
+.st-draft{background:#F2F3F5;color:var(--text-2)}
+.row-actions{display:flex;gap:5px}
+
+/* ===== Review ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-align:center}
+.stat-num{font-size:26px;font-weight:800;letter-spacing:.5px}
+.stat-num.red{color:var(--red)}.stat-num.blue{color:var(--blue)}
+.stat-num.green{color:var(--green)}.stat-num.orange{color:var(--orange)}
+.stat-label{font-size:12.5px;color:var(--text-2);margin-top:2px}
+.chart-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.chart-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.chart-box h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.chart-box h3 svg{color:var(--red)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);flex-wrap:wrap;margin-top:8px;justify-content:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
+
+/* ===== Modal ===== */
+.mask{position:fixed;inset:0;background:rgba(15,18,25,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:400px;width:100%;padding:22px;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:13.5px;color:var(--text-2);margin-bottom:18px}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end}
+.modal .btns .btn{flex:1}
+
+/* ===== Bottom nav (mobile) ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);
+  display:none;z-index:60;padding-bottom:env(safe-area-inset-bottom);
+}
+.bottom-nav .bn-inner{display:flex;max-width:1120px;margin:0 auto}
+.bn-item{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--text-2);font-weight:600}
+.bn-item.active{color:var(--red)}
+.bn-item svg{width:22px;height:22px}
+
+/* ===== Misc ===== */
+.backup-note{font-size:12px;color:var(--text-3);text-align:center;padding:6px 0 14px}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.sec-title{font-size:13.5px;font-weight:700;color:var(--text-2);display:flex;align-items:center;gap:7px;margin:16px 0 10px}
+.sec-title::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--red)}
+
+/* ===== Responsive ===== */
+@media (max-width:960px){
+  .kanban{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  body{font-size:15px;padding-bottom:84px}
+  .chart-grid{grid-template-columns:1fr}
+  .bottom-nav{display:block}
+  .tabs{display:none}
+  .hd-inner{padding:12px 14px}
+  .logo{font-size:17px}
+  .btn{min-height:44px}
+  .btn-white{padding:0 12px}
+  .btn-ghost{padding:0 10px;font-size:13px}
+  .kanban{grid-template-columns:1fr}
+  .hot-list{grid-template-columns:1fr}
+  .td-item{align-items:flex-start}
+  .td-btn{margin-left:0;width:100%}
+  .td-btn .btn{flex:1}
+  .stat-num{font-size:23px}
+  .form-row .btn{margin-left:0;width:100%}
+  .form-row{flex-direction:column}
+  .idea-actions{margin-left:0;width:100%}
+  .idea-actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="hd-inner">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="8" fill="#fff"/><path d="M11.5 9.5l3 7.8-3 7.8 2.4 1 5.6-8.8-5.6-8.8-2.4 1z" fill="#FF2442"/></svg>
+      小红书创作工作台
+    </div>
+    <div class="hd-actions">
+      <button class="btn btn-white" onclick="exportData()" title="导出 JSON 备份">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        导出备份
+      </button>
+      <button class="btn btn-ghost" onclick="document.getElementById('fileInput').click()" title="导入 JSON 恢复">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        导入恢复
+      </button>
+      <button class="btn btn-ghost" onclick="clearDemo()" title="清除预置示例数据">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        清空示例
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Backup tip ===== -->
+<div class="tipbar" id="tipbar" style="display:none">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  <span id="tipText">数据已积累较多，建议导出备份</span>
+  <button class="btn btn-sm" style="background:#FFE3A3;color:#8A5B00" onclick="exportData()">去备份</button>
+  <button class="btn btn-sm" style="background:transparent;color:#8A5B00" onclick="hideTip()">×</button>
+</div>
+
+<main>
+  <!-- ===== 今天要处理 ===== -->
+  <section class="card today" id="todaySec">
+    <div class="card-h">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        今天要处理
+        <span class="sub" id="todaySub"></span>
+      </h2>
+    </div>
+    <div id="todayList"></div>
+  </section>
+
+  <!-- ===== Tabs ===== -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-p="inspire" onclick="switchTab('inspire')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      热点灵感
+    </button>
+    <button class="tab" data-p="topics" onclick="switchTab('topics')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      选题库
+    </button>
+    <button class="tab" data-p="posts" onclick="switchTab('posts')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+      发布记录
+    </button>
+    <button class="tab" data-p="review" onclick="switchTab('review')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      复盘数据
+    </button>
+  </nav>
+
+  <!-- ===== Panel: 热点灵感 ===== -->
+  <div class="panel active" id="panel-inspire">
+    <section class="card">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          热点话题
+          <span class="sub">捕捉平台热度，一键转灵感</span>
+        </h2>
+        <div class="right">
+          <button class="btn btn-sm btn-soft" onclick="showHotForm()">＋ 添加热点</button>
+        </div>
+      </div>
+      <div id="hotList" class="hot-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+          灵感池
+          <span class="sub">随手记录 → 沉淀选题</span>
+        </h2>
+        <div class="right">
+          <button class="btn btn-sm btn-soft" onclick="showIdeaForm()">＋ 记灵感</button>
+        </div>
+      </div>
+      <div id="ideaList" class="idea-list"></div>
+    </section>
+  </div>
+
+  <!-- ===== Panel: 选题库 ===== -->
+  <div class="panel" id="panel-topics">
+    <section class="card">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          选题库看板
+          <span class="sub">构思 → 写作 → 待发布 → 已发布</span>
+        </h2>
+        <div class="right">
+          <button class="btn btn-sm btn-blue" onclick="showTopicForm()">＋ 新建选题</button>
+        </div>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </section>
+  </div>
+
+  <!-- ===== Panel: 发布记录 ===== -->
+  <div class="panel" id="panel-posts">
+    <section class="card">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          发布记录
+          <span class="sub">记录每一次发布，沉淀素材库</span>
+        </h2>
+        <div class="right">
+          <button class="btn btn-sm btn-green" onclick="showPostForm()">＋ 新增记录</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标题</th><th>平台</th><th>发布日期</th><th>状态</th><th>链接</th><th style="width:120px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="postTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Panel: 复盘数据 ===== -->
+  <div class="panel" id="panel-review">
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="chart-grid">
+      <div class="chart-box">
+        <h3>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+          阅读量趋势
+          <span style="font-size:12px;color:var(--text-3);font-weight:400" id="chartRange"></span>
+        </h3>
+        <div id="lineChart"></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>阅读量</span><span><i style="background:#CBD5E1"></i>上一条参考线</span></div>
+      </div>
+      <div class="chart-box">
+        <h3>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          互动结构
+          <span style="font-size:12px;color:var(--text-3);font-weight:400" id="donutTitle"></span>
+        </h3>
+        <div id="donutChart"></div>
+      </div>
+    </div>
+    <section class="card" style="margin-top:16px">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          单篇数据明细
+        </h2>
+        <div class="right">
+          <label class="btn btn-sm btn-red" style="display:inline-flex;cursor:pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            导入小红书Excel
+            <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="importXhsExcel(event)">
+          </label>
+          <button class="btn btn-sm btn-soft" onclick="showStatForm()">＋ 记数据</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标题</th><th>日期</th><th>阅读</th><th>点赞</th><th>收藏</th><th>涨粉</th><th>曝光</th><th>点击率</th><th>观看时长</th><th style="width:64px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="statTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 双人同步助手 ===== -->
+  <section class="card" id="syncCard">
+    <div class="card-h">
+      <h2>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        数据同步助手
+        <span class="sub">复制数据 → 发给合伙人 → 对方粘贴恢复</span>
+      </h2>
+      <div class="right">
+        <button class="btn btn-sm btn-blue" onclick="copyAllData()">复制数据</button>
+        <button class="btn btn-sm btn-soft" onclick="toggleSyncArea()">粘贴恢复</button>
+      </div>
+    </div>
+    <div id="syncArea" style="display:none">
+      <p style="font-size:12.5px;color:var(--text-2);margin-bottom:8px">把对方发来的数据粘贴到下面，然后点「恢复数据」。两台设备的数据以最后一次「复制 → 粘贴恢复」为准。</p>
+      <textarea id="syncText" placeholder="在此粘贴对方发来的数据…" style="min-height:110px"></textarea>
+      <div class="form-row" style="margin-top:10px">
+        <button class="btn btn-sm btn-green" onclick="restoreFromText()">恢复数据</button>
+        <button class="btn btn-sm btn-gray" onclick="toggleSyncArea()">收起</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 飞书表格同步 ===== -->
+  <section class="card" id="feishuCard">
+    <div class="card-h">
+      <h2>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        飞书表格同步
+        <span class="sub">导出 CSV → 飞书共享 → 改完导回</span>
+      </h2>
+      <div class="right">
+        <label class="btn btn-sm btn-green" style="display:inline-flex;cursor:pointer">
+          导入 CSV
+          <input type="file" accept=".csv,text/csv" style="display:none" onchange="importCsvFile(event)">
+        </label>
+      </div>
+    </div>
+    <div class="form-row">
+      <button class="btn btn-sm btn-soft" onclick="exportCsv('hotspots')">导出·热点</button>
+      <button class="btn btn-sm btn-soft" onclick="exportCsv('ideas')">导出·灵感</button>
+      <button class="btn btn-sm btn-soft" onclick="exportCsv('topics')">导出·选题</button>
+      <button class="btn btn-sm btn-soft" onclick="exportCsv('posts')">导出·发布</button>
+      <button class="btn btn-sm btn-soft" onclick="exportCsv('stats')">导出·复盘</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-2);margin-top:10px;line-height:1.8">
+      ① 点上方按钮导出 CSV → ② 飞书「云文档 → 新建电子表格 → 导入 → 上传 CSV」，分享表格给合伙人（飞书内可实时协同编辑）<br>
+      ③ 在飞书里改完数据 → 文件 → 导出为 CSV → 回本页点「导入 CSV」覆盖更新
+    </p>
+  </section>
+
+  <div class="backup-note">
+    数据保存在浏览器本地 · 建议定期「导出备份」到手机或网盘
+    <br>
+    <button class="btn btn-xs btn-danger" style="margin-top:8px" onclick="wipeAll()">清空全部数据（需二次确认）</button>
+  </div>
+</main>
+
+<!-- ===== Mobile bottom nav ===== -->
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <button class="bn-item active" data-p="inspire" onclick="switchTab('inspire')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>热点灵感
+    </button>
+    <button class="bn-item" data-p="topics" onclick="switchTab('topics')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>选题库
+    </button>
+    <button class="bn-item" data-p="posts" onclick="switchTab('posts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>发布
+    </button>
+    <button class="bn-item" data-p="review" onclick="switchTab('review')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>复盘
+    </button>
+  </div>
+</nav>
+
+<!-- ===== Hidden file input ===== -->
+<input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importData(event)">
+
+<!-- ===== Confirm modal ===== -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3 id="modalTitle">确认操作</h3>
+    <p id="modalMsg"></p>
+    <div class="btns">
+      <button class="btn btn-gray" onclick="closeModal()">取消</button>
+      <button class="btn btn-red" id="modalOk" onclick="modalAction()">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据层 ================= */
+var LS = {
+  hotspots:'wb_xhs_hotspots', ideas:'wb_xhs_ideas', topics:'wb_xhs_topics',
+  posts:'wb_xhs_posts', stats:'wb_xhs_stats'
+};
+var STAGE = ['构思中','写作中','待发布','已发布'];
+var STAGE_COLOR = ['#9CA3AF','#4E7FFF','#FF7A45','#00B578'];
+var T = '2026-08-06'; /* 演示基准日（示例数据以此对齐），真实使用按当天 */
+var modalCb = null;
+
+function todayStr(){
+  var d = new Date();
+  var m = ('0'+(d.getMonth()+1)).slice(-2), day=('0'+d.getDate()).slice(-2);
+  return d.getFullYear()+'-'+m+'-'+day;
+}
+function nowStamp(){ return Date.now()+''+Math.floor(Math.random()*1000); }
+function uid(){ return 'id'+nowStamp(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function get(k){ try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return [];} }
+function set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+
+function seed(){
+  if(localStorage.getItem('wb_xhs_seeded')) return;
+  var h = T, d1='2026-08-05', d2='2026-08-02';
+  set(LS.hotspots,[
+    {id:uid(),title:'AI算力租赁涨价，产业链谁最受益？',heat:986,trend:'up',tag:'AI产业链',date:h,demo:true},
+    {id:uid(),title:'打工人效率神器实测：5款AI工具横评',heat:812,trend:'up',tag:'效率工具',date:h,demo:true},
+    {id:uid(),title:'9月开学季：备考党最后4个月冲刺规划',heat:645,trend:'flat',tag:'备考',date:d1,demo:true}
+  ]);
+  set(LS.ideas,[
+    {id:uid(),title:'三张图看懂 AI 芯片产业链上下游',tag:'AI产业链',source:'热点转灵感',date:h,note:'算力热点发酵中，尽快成稿',demo:true},
+    {id:uid(),title:'月薪2万和月薪8千的汇报差在哪？',tag:'职场技能',source:'评论区灵感',date:d1,note:'评论区高频提问，可做系列',demo:true},
+    {id:uid(),title:'我用 AI 写研报 1 个月，效率提升 60%',tag:'效率工具',source:'随手记',date:d2,note:'个人实测，数据要有截图佐证',demo:true}
+  ]);
+  set(LS.topics,[
+    {id:uid(),title:'AI芯片产业链全景图（信息图版）',stage:0,priority:'高',tag:'AI产业链',dueDate:'2026-08-08',date:h,demo:true},
+    {id:uid(),title:'打工人AI效率工具箱（上）',stage:1,priority:'中',tag:'效率工具',dueDate:h,date:'2026-08-05',demo:true},
+    {id:uid(),title:'结构化表达：周报这样写老板追着看',stage:2,priority:'高',tag:'职场技能',dueDate:'2026-08-05',date:'2026-08-01',demo:true},
+    {id:uid(),title:'新手博主 7 天起号避坑指南',stage:3,priority:'中',tag:'运营',dueDate:'2026-08-03',date:'2026-07-28',demo:true}
+  ]);
+  set(LS.posts,[
+    {id:uid(),title:'新手博主 7 天起号避坑指南',platform:'小红书',date:'2026-08-03',link:'https://www.xiaohongshu.com',status:'已发布',demo:true},
+    {id:uid(),title:'AI产业链复盘：7月月度观点',platform:'小红书',date:'2026-07-27',link:'',status:'已发布',demo:true},
+    {id:uid(),title:'投研新人入门：如何快速搭公司模型',platform:'公众号',date:'2026-07-20',link:'',status:'已发布',demo:true}
+  ]);
+  set(LS.stats,[
+    {id:uid(),title:'新手博主 7 天起号避坑指南',date:'2026-08-05',reads:5280,likes:356,collects:218,comments:47,fans:86,demo:true},
+    {id:uid(),title:'AI产业链复盘：7月月度观点',date:'2026-07-30',reads:3120,likes:201,collects:156,comments:33,fans:52,demo:true},
+    {id:uid(),title:'AI算力板块周度跟踪',date:'2026-07-22',reads:2340,likes:150,collects:110,comments:18,fans:41,demo:true},
+    {id:uid(),title:'投研新人入门：如何快速搭公司模型',date:'2026-07-15',reads:1860,likes:128,collects:96,comments:21,fans:30,demo:true}
+  ]);
+  localStorage.setItem('wb_xhs_seeded','1');
+}
+function countAll(){
+  var n=0;
+  ['hotspots','ideas','topics','posts','stats'].forEach(function(k){ n+=get(LS[k]).length; });
+  return n;
+}
+
+/* ================= 弹窗 ================= */
+function showModal(title,msg,cb,btnText){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalMsg').textContent=msg;
+  document.getElementById('modalOk').textContent=btnText||'确认';
+  modalCb=cb;
+  document.getElementById('mask').classList.add('show');
+}
+function closeModal(){ document.getElementById('mask').classList.remove('show'); modalCb=null; }
+function modalAction(){ if(modalCb){ var cb=modalCb; modalCb=null; closeModal(); cb(); } }
+
+/* ================= 今日处理 ================= */
+function diffDays(ds){
+  var t = new Date(todayStr()), d = new Date(ds);
+  return Math.round((d-t)/86400000);
+}
+function renderToday(){
+  var today = todayStr();
+  var topics = get(LS.topics).filter(function(x){return x.stage<3;});
+  var overdue = topics.filter(function(x){return x.dueDate && x.dueDate<today;});
+  var dueToday = topics.filter(function(x){return x.dueDate===today;});
+  var pending = topics.filter(function(x){return x.dueDate>today && diffDays(x.dueDate)<=2;});
+  var ideas = get(LS.ideas).filter(function(x){ return diffDays(x.date)<-2; });
+  var html='';
+  if(overdue.length===0 && dueToday.length===0 && pending.length===0 && ideas.length===0){
+    html='<div class="empty">今日无待办，去灵感池逛逛，保持创作节奏 ✨</div>';
+  }
+  overdue.forEach(function(t){
+    html+='<div class="td-item overdue">'
+      +'<span class="td-tag over">逾期 '+Math.abs(diffDays(t.dueDate))+' 天</span>'
+      +'<div class="td-info"><div class="td-title">'+esc(t.title)+'</div>'
+      +'<div class="td-meta">原定 '+t.dueDate+' · '+STAGE[t.stage]+'</div></div>'
+      +'<div class="td-btn"><button class="btn btn-xs btn-red" onclick="rollToday(\''+t.id+'\')">顺延到今天</button>'
+      +'<button class="btn btn-xs btn-gray" onclick="deleteTopic(\''+t.id+'\')">删除</button></div></div>';
+  });
+  dueToday.forEach(function(t){
+    html+='<div class="td-item">'
+      +'<span class="td-tag today">今日到期</span>'
+      +'<div class="td-info"><div class="td-title">'+esc(t.title)+'</div>'
+      +'<div class="td-meta">'+STAGE[t.stage]+' · '+(t.priority||'中')+'优先级</div></div>'
+      +'<div class="td-btn"><button class="btn btn-xs btn-blue" onclick="advanceTopic(\''+t.id+'\')">推进一档</button></div></div>';
+  });
+  pending.forEach(function(t){
+    html+='<div class="td-item">'
+      +'<span class="td-tag soft">2天内到期</span>'
+      +'<div class="td-info"><div class="td-title">'+esc(t.title)+'</div>'
+      +'<div class="td-meta">截止 '+t.dueDate+' · '+STAGE[t.stage]+'</div></div>'
+      +'<div class="td-btn"><button class="btn btn-xs btn-soft" onclick="advanceTopic(\''+t.id+'\')">推进一档</button></div></div>';
+  });
+  ideas.forEach(function(x){
+    html+='<div class="td-item">'
+      +'<span class="td-tag soft">灵感沉淀中</span>'
+      +'<div class="td-info"><div class="td-title">'+esc(x.title)+'</div>'
+      +'<div class="td-meta">记于 '+x.date+' · 超过2天未转选题</div></div>'
+      +'<div class="td-btn"><button class="btn btn-xs btn-soft" onclick="ideaToTopic(\''+x.id+'\')">转为选题</button></div></div>';
+  });
+  document.getElementById('todayList').innerHTML=html;
+  var n=overdue.length+dueToday.length+pending.length+ideas.length;
+  document.getElementById('todaySub').textContent = n>0 ? ('共 '+n+' 项待处理') : '';
+}
+function rollToday(id){
+  var arr=get(LS.topics);
+  var t=arr.find(function(x){return x.id===id;});
+  if(t){ t.dueDate=todayStr(); set(LS.topics,arr); renderAll(); }
+}
+function advanceTopic(id){
+  var arr=get(LS.topics);
+  var t=arr.find(function(x){return x.id===id;});
+  if(t && t.stage<3){
+    t.stage++;
+    if(t.stage===3){
+      /* 已发布：同步创建发布记录草稿 */
+      var posts=get(LS.posts);
+      posts.unshift({id:uid(),title:t.title,platform:'小红书',date:todayStr(),link:'',status:'已发布'});
+      set(LS.posts,posts);
+    }
+    set(LS.topics,arr); renderAll();
+  }
+}
+
+/* ================= Tab 切换 ================= */
+function switchTab(p){
+  ['inspire','topics','posts','review'].forEach(function(k){
+    document.getElementById('panel-'+k).classList.toggle('active',k===p);
+  });
+  document.querySelectorAll('.tab,.bn-item').forEach(function(el){
+    el.classList.toggle('active',el.dataset.p===p);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 热点 ================= */
+function renderHots(){
+  var arr=get(LS.hotspots).slice().sort(function(a,b){return b.heat-a.heat;});
+  var rankTxt=['top','','',''];
+  var html=arr.map(function(h,i){
+    var tIcon = h.trend==='up' ? '▲' : (h.trend==='down'?'▼':'—');
+    var tCls = h.trend==='up' ? 'up' : (h.trend==='down'?'down':'flat');
+    return '<div class="hot-item">'
+      +'<div class="hot-rank '+(rankTxt[i]||'')+'">'+(i+1)+'</div>'
+      +'<div class="hot-body">'
+      +'<div class="hot-title">'+esc(h.title)+'</div>'
+      +'<div class="hot-tags">'
+      +'<span class="chip red">🔥 '+h.heat+'</span>'
+      +'<span class="chip blue">'+esc(h.tag||'未分类')+'</span>'
+      +'<span class="trend '+tCls+'">'+tIcon+'</span>'
+      +'<span style="font-size:11.5px;color:var(--text-3)">'+h.date+'</span>'
+      +'</div><div class="hot-actions">'
+      +'<button class="btn btn-xs btn-soft" onclick="hotToIdea(\''+h.id+'\')">转为灵感</button>'
+      +'<button class="btn btn-xs btn-gray" onclick="deleteHot(\''+h.id+'\')">删</button>'
+      +'</div></div></div>';
+  }).join('');
+  document.getElementById('hotList').innerHTML = html || '<div class="empty">暂无热点，点击右上角添加</div>';
+}
+function showHotForm(){
+  var title=prompt('热点标题：',''); if(title===null) return;
+  var heat=prompt('热度值（数字）：','500'); heat=parseInt(heat,10)||500;
+  var tag=prompt('所属标签（如 AI产业链 / 效率工具）：','')||'未分类';
+  var arr=get(LS.hotspots);
+  arr.unshift({id:uid(),title:title.trim(),heat:heat,trend:'up',tag:tag.trim(),date:todayStr()});
+  set(LS.hotspots,arr); renderAll();
+}
+function hotToIdea(id){
+  var hots=get(LS.hotspots);
+  var h=hots.find(function(x){return x.id===id;}); if(!h) return;
+  var ideas=get(LS.ideas);
+  if(ideas.some(function(x){return x.title===h.title;})){
+    alert('该热点已在灵感池中');
+    return;
+  }
+  ideas.unshift({id:uid(),title:h.title,tag:h.tag,source:'热点转灵感',date:todayStr(),note:''});
+  set(LS.ideas,ideas); renderAll();
+  switchTab('inspire');
+}
+function deleteHot(id){
+  showModal('删除热点','确定删除这条热点吗？',function(){
+    set(LS.hotspots,get(LS.hotspots).filter(function(x){return x.id!==id;}));
+    renderAll();
+  },'删除');
+}
+
+/* ================= 灵感 ================= */
+function renderIdeas(){
+  var arr=get(LS.ideas);
+  var html=arr.map(function(x){
+    return '<div class="idea-item">'
+      +'<div class="idea-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>'
+      +'<div class="idea-main"><div class="idea-title">'+esc(x.title)+'</div>'
+      +'<div class="idea-meta">来源 <b>'+esc(x.source||'随手记')+'</b> · 记于 '+x.date+(x.note?' · '+esc(x.note):'')+'</div></div>'
+      +'<div class="idea-actions">'
+      +'<button class="btn btn-xs btn-soft" onclick="ideaToTopic(\''+x.id+'\')">转为选题</button>'
+      +'<button class="btn btn-xs btn-gray" onclick="deleteIdea(\''+x.id+'\')">删</button>'
+      +'</div></div>';
+  }).join('');
+  document.getElementById('ideaList').innerHTML=html || '<div class="empty">灵感池空空的，随手记一条灵感吧</div>';
+}
+function showIdeaForm(){
+  var title=prompt('灵感内容：',''); if(title===null) return;
+  var tag=prompt('标签（如 AI产业链 / 职场技能）：','')||'未分类';
+  var note=prompt('备注（可选，记录补充信息）：','')||'';
+  var arr=get(LS.ideas);
+  arr.unshift({id:uid(),title:title.trim(),tag:tag.trim(),source:'随手记',date:todayStr(),note:note.trim()});
+  set(LS.ideas,arr); renderAll();
+}
+function ideaToTopic(id){
+  var ideas=get(LS.ideas);
+  var x=ideas.find(function(v){return v.id===id;}); if(!x) return;
+  var topics=get(LS.topics);
+  topics.unshift({id:uid(),title:x.title,stage:0,priority:'中',tag:x.tag,dueDate:'',date:todayStr()});
+  set(LS.topics,topics);
+  showModal('已转为选题','「'+x.title+'」已进入选题库「构思中」一栏。',function(){
+    ideas.splice(ideas.indexOf(x),1);
+    set(LS.ideas,ideas); renderAll(); switchTab('topics');
+  },'去看看');
+}
+function deleteIdea(id){
+  showModal('删除灵感','确定删除这条灵感吗？',function(){
+    set(LS.ideas,get(LS.ideas).filter(function(x){return x.id!==id;}));
+    renderAll();
+  },'删除');
+}
+
+/* ================= 选题看板 ================= */
+function renderKanban(){
+  var arr=get(LS.topics);
+  var today=todayStr();
+  var html='';
+  for(var s=0;s<4;s++){
+    var items=arr.filter(function(x){return x.stage===s;});
+    html+='<div class="kan-col"><div class="kan-head">'
+      +'<span class="kan-dot" style="background:'+STAGE_COLOR[s]+'"></span>'+STAGE[s]
+      +'<span class="kan-count">'+items.length+'</span></div>';
+    items.forEach(function(t){
+      var late = t.dueDate && t.dueDate<today && s<3;
+      var dueTxt='';
+      if(t.dueDate){
+        if(late) dueTxt='<span class="due late">⏰ '+t.dueDate+' 已逾期</span>';
+        else if(t.dueDate===today) dueTxt='<span class="due today">⏰ 今天</span>';
+        else dueTxt='<span class="due">⏰ '+t.dueDate+'</span>';
+      }
+      html+='<div class="kan-card p'+s+(late?' overdue':'')+'">'
+        +'<div class="kan-title">'+esc(t.title)+'</div>'
+        +'<div class="kan-meta"><span class="pr '+t.priority+'">'+t.priority+'</span>'
+        +'<span class="chip">'+esc(t.tag||'未分类')+'</span>'+dueTxt+'</div>'
+        +'<div class="kan-actions">';
+      if(s>0) html+='<button class="icon-btn" onclick="moveTopic(\''+t.id+'\',-1)" title="上一步"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>';
+      if(s<3) html+='<button class="icon-btn blue" onclick="moveTopic(\''+t.id+'\',1)" title="下一步"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>';
+      html+='<button class="icon-btn red" onclick="deleteTopic(\''+t.id+'\')" title="删除"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+      html+='</div></div>';
+    });
+    if(items.length===0) html+='<div class="empty" style="padding:14px 0">暂无</div>';
+    html+='</div>';
+  }
+  document.getElementById('kanban').innerHTML=html;
+}
+function showTopicForm(){
+  var title=prompt('选题标题：',''); if(title===null) return;
+  var tag=prompt('标签：','')||'未分类';
+  var pri=prompt('优先级（高/中/低）：','中'); pri=(pri==='高'||pri==='低')?pri:'中';
+  var due=prompt('计划发布日（YYYY-MM-DD，可留空）：','');
+  var arr=get(LS.topics);
+  arr.unshift({id:uid(),title:title.trim(),stage:0,priority:pri,tag:tag.trim(),dueDate:due||'',date:todayStr()});
+  set(LS.topics,arr); renderAll();
+}
+function moveTopic(id,step){
+  var arr=get(LS.topics);
+  var t=arr.find(function(x){return x.id===id;}); if(!t) return;
+  var ns=t.stage+step;
+  if(ns<0||ns>3) return;
+  t.stage=ns;
+  if(ns===3){
+    var posts=get(LS.posts);
+    posts.unshift({id:uid(),title:t.title,platform:'小红书',date:todayStr(),link:'',status:'已发布'});
+    set(LS.posts,posts);
+    showModal('已发布 🎉','已自动添加一条发布记录。记得去「复盘数据」补记这篇的数据！',function(){
+      switchTab('review');
+    },'去记数据');
+  }
+  set(LS.topics,arr); renderAll();
+}
+function deleteTopic(id){
+  showModal('删除选题','确定删除这个选题吗？此操作不可恢复。',function(){
+    set(LS.topics,get(LS.topics).filter(function(x){return x.id!==id;}));
+    renderAll();
+  },'删除');
+}
+
+/* ================= 发布记录 ================= */
+function renderPosts(){
+  var arr=get(LS.posts).slice().sort(function(a,b){return b.date<a.date?-1:1;});
+  var html=arr.map(function(p){
+    var st = p.status==='已发布'
+      ? '<span class="st-badge st-ok">已发布</span>'
+      : '<span class="st-badge st-draft">草稿</span>';
+    var link = p.link
+      ? '<a href="'+esc(p.link)+'" target="_blank" style="color:var(--blue);text-decoration:none;font-size:12.5px">查看↗</a>'
+      : '<span style="color:var(--text-3);font-size:12.5px">—</span>';
+    return '<tr>'
+      +'<td style="font-weight:600">'+esc(p.title)+'</td>'
+      +'<td>'+esc(p.platform||'小红书')+'</td>'
+      +'<td>'+p.date+'</td>'
+      +'<td>'+st+'</td>'
+      +'<td>'+link+'</td>'
+      +'<td><div class="row-actions">'
+      +'<button class="btn btn-xs btn-soft" onclick="postToStat(\''+p.id+'\')">记数据</button>'
+      +'<button class="btn btn-xs btn-gray" onclick="deletePost(\''+p.id+'\')">删</button>'
+      +'</div></td></tr>';
+  }).join('');
+  document.getElementById('postTable').innerHTML=html || '<tr><td colspan="6"><div class="empty">还没有发布记录</div></td></tr>';
+}
+function showPostForm(){
+  var title=prompt('笔记标题：',''); if(title===null) return;
+  var platform=prompt('发布平台（小红书/抖音/公众号…）：','小红书')||'小红书';
+  var date=prompt('发布日期（YYYY-MM-DD）：',todayStr());
+  var link=prompt('链接（可选）：','')||'';
+  var arr=get(LS.posts);
+  arr.unshift({id:uid(),title:title.trim(),platform:platform.trim(),date:date||todayStr(),link:link.trim(),status:'已发布'});
+  set(LS.posts,arr); renderAll();
+}
+function postToStat(id){
+  var posts=get(LS.posts);
+  var p=posts.find(function(x){return x.id===id;}); if(!p) return;
+  var reads=prompt('阅读量：',''); if(reads===null) return;
+  reads=parseInt(reads,10)||0;
+  var likes=parseInt(prompt('点赞：','0'),10)||0;
+  var collects=parseInt(prompt('收藏：','0'),10)||0;
+  var comments=parseInt(prompt('评论：','0'),10)||0;
+  var fans=parseInt(prompt('涨粉：','0'),10)||0;
+  var stats=get(LS.stats);
+  stats.unshift({id:uid(),title:p.title,date:todayStr(),reads:reads,likes:likes,collects:collects,comments:comments,fans:fans});
+  set(LS.stats,stats); renderAll();
+  switchTab('review');
+}
+function deletePost(id){
+  showModal('删除记录','确定删除这条发布记录吗？',function(){
+    set(LS.posts,get(LS.posts).filter(function(x){return x.id!==id;}));
+    renderAll();
+  },'删除');
+}
+
+/* ================= 复盘数据 ================= */
+function renderStats(){
+  var stats=get(LS.stats);
+  var reads=0,likes=0,collects=0,fans=0;
+  stats.forEach(function(s){ reads+=s.reads||0; likes+=s.likes||0; collects+=s.collects||0; fans+=s.fans||0; });
+  document.getElementById('statGrid').innerHTML=
+    '<div class="stat-card"><div class="stat-num red">'+fmtNum(reads)+'</div><div class="stat-label">累计阅读</div></div>'
+    +'<div class="stat-card"><div class="stat-num blue">'+fmtNum(likes)+'</div><div class="stat-label">累计点赞</div></div>'
+    +'<div class="stat-card"><div class="stat-num green">'+fmtNum(collects)+'</div><div class="stat-label">累计收藏</div></div>'
+    +'<div class="stat-card"><div class="stat-num orange">+'+fmtNum(fans)+'</div><div class="stat-label">累计涨粉</div></div>';
+
+  /* 折线图 */
+  var sorted=stats.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  var last7=sorted.slice(-7);
+  document.getElementById('chartRange').textContent = last7.length>1 ? (last7[0].date.slice(5)+' ~ '+last7[last7.length-1].date.slice(5)) : '';
+  document.getElementById('lineChart').innerHTML = drawLine(last7);
+
+  /* 环形图：取最近一条的互动结构 */
+  var latest=sorted.length? sorted[sorted.length-1] : null;
+  document.getElementById('donutTitle').textContent = latest ? ('「'+latest.title+'」'+(latest.date.slice(5))) : '';
+  document.getElementById('donutChart').innerHTML = latest ? drawDonut(latest) : '<div class="empty">暂无数据</div>';
+
+  /* 明细表 */
+  var rows=sorted.slice().reverse().map(function(s){
+    return '<tr>'
+      +'<td style="font-weight:600;max-width:220px">'+esc(s.title)+'</td>'
+      +'<td>'+s.date+'</td>'
+      +'<td style="color:var(--red);font-weight:700">'+fmtNum(s.reads)+'</td>'
+      +'<td>'+fmtNum(s.likes)+'</td>'
+      +'<td>'+fmtNum(s.collects)+'</td>'
+      +'<td style="color:var(--green);font-weight:700">+'+fmtNum(s.fans)+'</td>'
+      +'<td>'+fmtNum(s.expo)+'</td>'
+      +'<td>'+ctrPct(s.ctr)+'</td>'
+      +'<td>'+fmtDur(s.duration)+'</td>'
+      +'<td><button class="btn btn-xs btn-gray" onclick="deleteStat(\''+s.id+'\')">删</button></td></tr>';
+  }).join('');
+  document.getElementById('statTable').innerHTML=rows || '<tr><td colspan="10"><div class="empty">还没有复盘数据</div></td></tr>';
+}
+function fmtNum(n){
+  if(n>=10000) return (n/10000).toFixed(1)+'w';
+  if(n>=1000) return (n/1000).toFixed(1)+'k';
+  return String(n);
+}
+function fmtDur(s){
+  s=parseInt(s,10)||0;
+  if(s<=0) return '—';
+  if(s<60) return s+'s';
+  return Math.floor(s/60)+'分'+((s%60)?(s%60+'秒'):'');
+}
+function ctrPct(v){
+  if(v==null||v==='') return '—';
+  var n=parseFloat(v);
+  if(isNaN(n)) return '—';
+  return (n*100).toFixed(1)+'%';
+}
+function drawLine(rows){
+  if(rows.length<2) return '<div class="empty">至少 2 条数据才能画趋势图</div>';
+  var W=560,H=210,PAD_L=46,PAD_R=14,PAD_T=16,PAD_B=30;
+  var vals=rows.map(function(r){return r.reads||0;});
+  var max=Math.max.apply(null,vals)*1.15, min=0;
+  var iw=W-PAD_L-PAD_R, ih=H-PAD_T-PAD_B;
+  var px=function(i){ return PAD_L+iw*i/(rows.length-1); };
+  var py=function(v){ return PAD_T+ih*(1-(v-min)/(max-min||1)); };
+  var pts=rows.map(function(r,i){ return px(i)+','+py(r.reads||0); }).join(' ');
+  var gx='',gy='';
+  for(var i=0;i<3;i++){
+    var yy=PAD_T+ih*i/2;
+    gy+='<line x1="'+PAD_L+'" y1="'+yy+'" x2="'+W-PAD_R+'" y2="'+yy+'" stroke="#EEF0F3" stroke-width="1"/>';
+    gx+='<text x="'+(PAD_L-8)+'" y="'+(yy+4)+'" font-size="10" fill="#9CA3AF" text-anchor="end">'+fmtNum(max-max*i/2)+'</text>';
+  }
+  var dots='',labels='';
+  rows.forEach(function(r,i){
+    dots+='<circle cx="'+px(i)+'" cy="'+py(r.reads||0)+'" r="3.5" fill="#fff" stroke="#FF2442" stroke-width="2.2"/>';
+    labels+='<text x="'+px(i)+'" y="'+(H-PAD_B+16)+'" font-size="10" fill="#9CA3AF" text-anchor="middle">'+r.date.slice(5)+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'
+    +gy
+    +'<polyline points="'+pts+'" fill="none" stroke="#FFD9DF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>'
+    +'<polyline points="'+pts+'" fill="none" stroke="#FF2442" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    +dots+labels+'</svg>';
+}
+function drawDonut(s){
+  var total=(s.likes||0)+(s.collects||0)+(s.share||0)||1;
+  var segs=[
+    {v:s.likes||0,c:'#FF2442',label:'点赞'},
+    {v:s.collects||0,c:'#4E7FFF',label:'收藏'},
+    {v:s.share||0,c:'#00B578',label:'分享'}
+  ];
+  var R=62,C=2*Math.PI*R,off=0,arcs='';
+  segs.forEach(function(seg){
+    var frac=seg.v/total;
+    var len=frac*C;
+    arcs+='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+seg.c+'" stroke-width="26" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)" opacity="'+(frac>0?1:0)+'"/>';
+    off+=len;
+  });
+  var legend=segs.map(function(seg){
+    return '<span><i style="background:'+seg.c+'"></i>'+seg.label+' '+seg.v+'（'+Math.round(seg.v/total*100)+'%）</span>';
+  }).join('');
+  return '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">'
+    +'<svg viewBox="0 0 160 160" style="width:150px;flex:none">'+arcs
+    +'<text x="80" y="75" text-anchor="middle" font-size="13" fill="#6B7280">互动</text>'
+    +'<text x="80" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#1F2329">'+total+'</text>'
+    +'</svg>'
+    +'<div class="legend" style="flex-direction:column;align-items:flex-start;margin-top:0;gap:8px">'+legend+'</div>'
+    +'</div>';
+}
+function showStatForm(){
+  var title=prompt('笔记标题：',''); if(title===null) return;
+  var date=prompt('数据日期（YYYY-MM-DD）：',todayStr());
+  var reads=parseInt(prompt('阅读量：','0'),10)||0;
+  var likes=parseInt(prompt('点赞：','0'),10)||0;
+  var collects=parseInt(prompt('收藏：','0'),10)||0;
+  var fans=parseInt(prompt('涨粉：','0'),10)||0;
+  var expo=parseInt(prompt('曝光：','0'),10)||0;
+  var ctr=parseFloat(prompt('封面点击率（小数，如 0.097）：',''))||0;
+  var duration=parseInt(prompt('人均观看时长（秒）：','0'),10)||0;
+  var stats=get(LS.stats);
+  stats.unshift({id:uid(),title:title.trim(),date:date||todayStr(),reads:reads,likes:likes,collects:collects,fans:fans,expo:expo,ctr:ctr,share:0,duration:duration});
+  set(LS.stats,stats); renderAll();
+}
+function deleteStat(id){
+  showModal('删除数据','确定删除这条复盘数据吗？',function(){
+    set(LS.stats,get(LS.stats).filter(function(x){return x.id!==id;}));
+    renderAll();
+  },'删除');
+}
+
+/* ================= 备份 / 导入 / 清空 ================= */
+function exportData(){
+  var data={version:1,exportedAt:new Date().toISOString(),
+    hotspots:get(LS.hotspots),ideas:get(LS.ideas),topics:get(LS.topics),
+    posts:get(LS.posts),stats:get(LS.stats)};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  var d=new Date(),dm=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+  a.href=URL.createObjectURL(blob);
+  a.download='小红书工作台备份-'+d.getFullYear()+dm+dd+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);
+}
+function importData(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(data.hotspots) set(LS.hotspots,data.hotspots);
+      if(data.ideas) set(LS.ideas,data.ideas);
+      if(data.topics) set(LS.topics,data.topics);
+      if(data.posts) set(LS.posts,data.posts);
+      if(data.stats) set(LS.stats,data.stats);
+      localStorage.setItem('wb_xhs_seeded','1');
+      alert('导入成功！已恢复 '+countAll()+' 条数据。');
+      renderAll();
+    }catch(err){ alert('导入失败：文件格式不正确'); }
+  };
+  reader.readAsText(f);
+  e.target.value='';
+}
+function clearDemo(){
+  showModal('清空示例数据','将删除预置的示例数据（热点/灵感/选题/记录），你自己的数据不受影响。',function(){
+    ['hotspots','ideas','topics','posts','stats'].forEach(function(k){
+      set(LS[k],get(LS[k]).filter(function(x){return !x.demo;}));
+    });
+    renderAll();
+  },'清空示例');
+}
+function wipeAll(){
+  showModal('清空全部数据','⚠️ 将删除工作台内全部数据且不可恢复！建议先「导出备份」。确定继续吗？',function(){
+    ['hotspots','ideas','topics','posts','stats'].forEach(function(k){ localStorage.removeItem(LS[k]); });
+    localStorage.removeItem('wb_xhs_seeded');
+    seed(); renderAll();
+  },'全部清空');
+}
+function hideTip(){ document.getElementById('tipbar').style.display='none'; }
+
+/* ================= 双人同步 ================= */
+function buildSyncJson(){
+  return JSON.stringify({version:1,exportedAt:new Date().toISOString(),
+    hotspots:get(LS.hotspots),ideas:get(LS.ideas),topics:get(LS.topics),
+    posts:get(LS.posts),stats:get(LS.stats)});
+}
+function copyAllData(){
+  var txt=buildSyncJson();
+  document.getElementById('syncArea').style.display='block';
+  document.getElementById('syncText').value=txt;
+  function done(){ alert('数据已复制！发给合伙人，让对方打开本页点「粘贴恢复」即可。'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){
+      document.getElementById('syncText').select(); done();
+    });
+  }else{
+    document.getElementById('syncText').select();
+    alert('已生成数据，请长按/全选复制后发送。');
+  }
+}
+function toggleSyncArea(){
+  var el=document.getElementById('syncArea');
+  var show=el.style.display==='none';
+  el.style.display=show?'block':'none';
+  if(show) document.getElementById('syncText').focus();
+}
+function restoreFromText(){
+  var txt=document.getElementById('syncText').value.trim();
+  if(!txt){ alert('请先粘贴对方发来的数据'); return; }
+  showModal('覆盖恢复数据','将用粘贴的数据替换当前全部数据，确定继续吗？（建议先导出备份）',function(){
+    try{
+      var data=JSON.parse(txt);
+      if(!data.hotspots) throw new Error('bad');
+      set(LS.hotspots,data.hotspots); set(LS.ideas,data.ideas);
+      set(LS.topics,data.topics); set(LS.posts,data.posts); set(LS.stats,data.stats);
+      localStorage.setItem('wb_xhs_seeded','1');
+      alert('同步成功！已恢复 '+countAll()+' 条数据。');
+      renderAll();
+      document.getElementById('syncArea').style.display='none';
+    }catch(e){ alert('数据格式不正确，请确认复制完整后再粘贴'); }
+  },'覆盖恢复');
+}
+
+/* ================= 飞书 CSV 互通 ================= */
+var CSV_META = {
+  hotspots:{key:'hotspots',name:'热点',headers:['标题','热度','趋势','标签','日期'],
+    toRow:function(x){return [x.title,x.heat,x.trend==='up'?'▲':(x.trend==='down'?'▼':'—'),x.tag||'',x.date];},
+    fromRow:function(r){return {id:uid(),title:r[0],heat:parseInt(r[1],10)||0,trend:r[2]==='▲'?'up':(r[2]==='▼'?'down':'flat'),tag:r[3]||'未分类',date:r[4]||todayStr()};}},
+  ideas:{key:'ideas',name:'灵感',headers:['标题','标签','来源','备注','日期'],
+    toRow:function(x){return [x.title,x.tag||'',x.source||'',x.note||'',x.date];},
+    fromRow:function(r){return {id:uid(),title:r[0],tag:r[1]||'未分类',source:r[2]||'随手记',note:r[3]||'',date:r[4]||todayStr()};}},
+  topics:{key:'topics',name:'选题',headers:['标题','阶段','优先级','标签','截止日','创建日期'],
+    toRow:function(x){return [x.title,STAGE[x.stage],x.priority||'中',x.tag||'',x.dueDate||'',x.date];},
+    fromRow:function(r){var st=STAGE.indexOf(r[1]); if(st<0) st=0;
+      return {id:uid(),title:r[0],stage:st,priority:(r[2]==='高'||r[2]==='低')?r[2]:'中',tag:r[3]||'未分类',dueDate:r[4]||'',date:r[5]||todayStr()};}},
+  posts:{key:'posts',name:'发布记录',headers:['标题','平台','日期','状态','链接'],
+    toRow:function(x){return [x.title,x.platform||'小红书',x.date,x.status||'已发布',x.link||''];},
+    fromRow:function(r){return {id:uid(),title:r[0],platform:r[1]||'小红书',date:r[2]||todayStr(),status:r[3]||'已发布',link:r[4]||''};}},
+  stats:{key:'stats',name:'复盘数据',headers:['标题','日期','阅读','点赞','收藏','涨粉','曝光','点击率','分享','观看时长'],
+    toRow:function(x){return [x.title,x.date,x.reads||0,x.likes||0,x.collects||0,x.fans||0,x.expo||0,x.ctr!=null?x.ctr:'',x.share||0,x.duration||0];},
+    fromRow:function(r){return {id:uid(),title:r[0],date:r[1]||todayStr(),reads:parseInt(r[2],10)||0,likes:parseInt(r[3],10)||0,collects:parseInt(r[4],10)||0,fans:parseInt(r[5],10)||0,expo:parseInt(r[6],10)||0,ctr:parseFloat(r[7])||0,share:parseInt(r[8],10)||0,duration:parseInt(r[9],10)||0};}}
+};
+function toCsv(headers, rows){
+  var lines=[headers.join(',')];
+  rows.forEach(function(r){
+    lines.push(headers.map(function(_,i){
+      var v=r[i]==null?'':String(r[i]);
+      if(/[",\n\r]/.test(v)) v='"'+v.replace(/"/g,'""')+'"';
+      return v;
+    }).join(','));
+  });
+  return '\uFEFF'+lines.join('\r\n');
+}
+function downloadFile(name, content, type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);
+}
+function exportCsv(key){
+  var m=CSV_META[key]; if(!m) return;
+  var rows=get(LS[m.key]).map(m.toRow);
+  var d=new Date(),dm=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+  downloadFile('小红书-'+m.name+'-'+d.getFullYear()+dm+dd+'.csv', toCsv(m.headers,rows), 'text/csv;charset=utf-8');
+  alert('「'+m.name+'」CSV 已导出（'+rows.length+' 条）！去飞书表格导入即可。');
+}
+function parseCsv(text){
+  text=String(text).replace(/^\uFEFF/,'');
+  var rows=[],row=[],cur='',inQ=false;
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else inQ=false; }
+      else cur+=c;
+    }else{
+      if(c==='"') inQ=true;
+      else if(c===','){row.push(cur);cur='';}
+      else if(c==='\n'||c==='\r'){
+        if(c==='\r'&&text[i+1]==='\n')i++;
+        row.push(cur);cur='';rows.push(row);row=[];
+      } else cur+=c;
+    }
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!=='';});});
+}
+function detectCsvType(head){
+  var h=head.join(',');
+  if(h.indexOf('热度')>-1) return 'hotspots';
+  if(h.indexOf('阶段')>-1) return 'topics';
+  if(h.indexOf('阅读')>-1) return 'stats';
+  if(h.indexOf('平台')>-1) return 'posts';
+  if(h.indexOf('来源')>-1) return 'ideas';
+  return null;
+}
+function importCsvFile(e){
+  var f=e.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var rows=parseCsv(reader.result);
+    if(rows.length<2){ alert('CSV 内容为空，请确认文件正确'); e.target.value=''; return; }
+    var head=rows[0].map(function(x){return String(x).trim();});
+    var key=detectCsvType(head);
+    if(!key){ alert('无法识别 CSV 类型，请使用本页导出的 CSV（或飞书表格导出的同名文件）'); e.target.value=''; return; }
+    var m=CSV_META[key];
+    var data=rows.slice(1).map(m.fromRow);
+    showModal('导入 '+m.name,'将用 CSV 内容覆盖当前「'+m.name+'」共 '+data.length+' 条数据，确定继续吗？',function(){
+      set(LS[m.key],data);
+      localStorage.setItem('wb_xhs_seeded','1');
+      alert('导入成功！「'+m.name+'」已更新 '+data.length+' 条。');
+      renderAll();
+    },'覆盖导入');
+  };
+  reader.readAsText(f);
+  e.target.value='';
+}
+
+/* ================= 小红书 Excel 自动导入 =================
+   极简 xlsx 解析器：ZIP(EOCC→CD→local) + deflate 解压 + XML 正则解析，
+   零外部依赖，兼容 Chrome/Safari/Firefox 现代浏览器。 */
+function decodeXmlEntities(s){
+  return String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+}
+function colIndexFromRef(ref){
+  var m=String(ref).match(/^([A-Z]+)/); if(!m) return 0;
+  var n=0, s=m[1];
+  for(var i=0;i<s.length;i++) n=n*26+(s.charCodeAt(i)-64);
+  return n-1;
+}
+function findEocd(buf){
+  var u=new Uint8Array(buf), i=u.length-22, end=Math.max(0,u.length-22-65536);
+  for(;i>=end;i--){
+    if(u[i]===0x50 && u[i+1]===0x4b && u[i+2]===0x05 && u[i+3]===0x06){
+      var dv=new DataView(buf,i,22);
+      return {cdOffset:dv.getUint32(16,true), cdSize:dv.getUint32(12,true), count:dv.getUint16(10,true)};
+    }
+  }
+  throw new Error('不是有效的 xlsx 文件');
+}
+function readZipEntry(buf, eocd, targetName){
+  var dv=new DataView(buf), u=new Uint8Array(buf);
+  var pos=eocd.cdOffset;
+  for(var i=0;i<eocd.count;i++){
+    if(dv.getUint32(pos,true)!==0x02014b50) break;
+    var method=dv.getUint16(pos+10,true);
+    var compSize=dv.getUint32(pos+20,true);
+    var nameLen=dv.getUint16(pos+28,true), extraLen=dv.getUint16(pos+30,true), commentLen=dv.getUint16(pos+32,true);
+    var localOff=dv.getUint32(pos+42,true);
+    var name=new TextDecoder('utf-8').decode(u.subarray(pos+46,pos+46+nameLen));
+    if(name===targetName){
+      var lh=localOff;
+      if(dv.getUint32(lh,true)!==0x04034b50) throw new Error('压缩数据损坏');
+      var fLen=dv.getUint16(lh+26,true), eLen=dv.getUint16(lh+28,true);
+      var dataStart=lh+30+fLen+eLen;
+      var comp=u.subarray(dataStart, dataStart+compSize);
+      return {method:method, comp:comp};
+    }
+    pos+=46+nameLen+extraLen+commentLen;
+  }
+  throw new Error('文件中缺少 '+targetName);
+}
+async function inflateZipEntry(entry){
+  if(entry.method===0) return entry.comp; /* store 不压缩 */
+  if(entry.method!==8) throw new Error('不支持的压缩方式');
+  if(typeof DecompressionStream==='undefined') throw new Error('浏览器版本过低，请使用最新版 Chrome/Safari/Edge');
+  var ds=new DecompressionStream('deflate-raw');
+  var stream=new Blob([entry.comp]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function parseSheetXml(xml, ss){
+  var rows=[], rowRe=/<row[^>]*>([\s\S]*?)<\/row>/g, m;
+  while((m=rowRe.exec(xml))){
+    var cols=[], cellRe=/<c r="([A-Z]+\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, c;
+    while((c=cellRe.exec(m[1]))){
+      var attrs=c[2], inner=c[3]||'';
+      var t=(attrs.match(/t="([^"]*)"/)||[])[1];
+      var v='';
+      if(t==='s'){ var vm=inner.match(/<v>([\s\S]*?)<\/v>/); if(vm) v=ss[parseInt(vm[1],10)]||''; }
+      else if(t==='inlineStr'){ var im=inner.match(/<t[^>]*>([\s\S]*?)<\/t>/); if(im) v=im[1]; }
+      else { var nm=inner.match(/<v>([\s\S]*?)<\/v>/); if(nm) v=nm[1]; }
+      cols[colIndexFromRef(c[1])]=decodeXmlEntities(v);
+    }
+    rows.push(cols);
+  }
+  return rows;
+}
+async function parseXlsx(buf){
+  var eocd=findEocd(buf);
+  var ssEntry=readZipEntry(buf,eocd,'xl/sharedStrings.xml');
+  var ssXml=new TextDecoder('utf-8').decode(await inflateZipEntry(ssEntry));
+  var ss=[], siRe=/<si>([\s\S]*?)<\/si>/g, sm;
+  while((sm=siRe.exec(ssXml))){
+    var txt='', tRe=/<t[^>]*>([\s\S]*?)<\/t>/g, tm;
+    while((tm=tRe.exec(sm[1]))) txt+=tm[1];
+    ss.push(decodeXmlEntities(txt));
+  }
+  var shEntry=readZipEntry(buf,eocd,'xl/worksheets/sheet1.xml');
+  var shXml=new TextDecoder('utf-8').decode(await inflateZipEntry(shEntry));
+  return parseSheetXml(shXml, ss);
+}
+function xhsNum(v){ var n=parseFloat(String(v)); return isNaN(n)?0:Math.round(n); }
+function parseXhsDate(s){
+  var m=String(s).match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  if(!m) return todayStr();
+  function p(x){ return ('0'+x).slice(-2); }
+  return m[1]+'-'+p(m[2])+'-'+p(m[3]);
+}
+async function importXhsExcel(e){
+  var f=e.target.files[0]; if(!f) return;
+  try{
+    var buf=await f.arrayBuffer();
+    var rows=await parseXlsx(buf);
+    var hi=-1;
+    for(var i=0;i<rows.length;i++){ if(rows[i].indexOf('笔记标题')>-1){ hi=i; break; } }
+    if(hi<0) throw new Error('未找到「笔记标题」表头，请确认是小红书导出的笔记明细表');
+    var header=rows[hi];
+    function gi(name){ var j=header.indexOf(name); return j>=0?j:null; }
+    var ix={title:gi('笔记标题'),date:gi('首次发布时间'),reads:gi('观看量'),likes:gi('点赞'),collects:gi('收藏'),fans:gi('涨粉'),expo:gi('曝光'),ctr:gi('封面点击率'),share:gi('分享'),dur:gi('人均观看时长')};
+    var stats=get(LS.stats), exist={};
+    stats.forEach(function(s){ exist[s.title+'|'+s.date]=1; });
+    var add=[],dup=0,total=0;
+    for(var r=hi+1;r<rows.length;r++){
+      var row=rows[r];
+      var title=(row[ix.title]||'').trim();
+      if(!title) continue;
+      total++;
+      var date=parseXhsDate(row[ix.date]);
+      var key=title+'|'+date;
+      if(exist[key]){ dup++; continue; }
+      add.push({id:uid(),title:title,date:date,reads:xhsNum(row[ix.reads]),likes:xhsNum(row[ix.likes]),collects:xhsNum(row[ix.collects]),fans:xhsNum(row[ix.fans]),expo:ix.expo!=null?xhsNum(row[ix.expo]):0,ctr:ix.ctr!=null?(parseFloat(row[ix.ctr])||0):0,share:ix.share!=null?xhsNum(row[ix.share]):0,duration:ix.dur!=null?xhsNum(row[ix.dur]):0});
+      exist[key]=1;
+    }
+    if(total===0){ alert('表格里没有可导入的笔记数据'); e.target.value=''; return; }
+    showModal('导入小红书 Excel','识别到 '+total+' 条笔记：将新增 '+add.length+' 条，跳过重复 '+dup+' 条。确定导入吗？',function(){
+      stats.unshift.apply(stats, add);
+      set(LS.stats,stats);
+      localStorage.setItem('wb_xhs_seeded','1');
+      alert('导入成功！新增 '+add.length+' 条复盘数据。');
+      renderAll(); switchTab('review');
+    },'确认导入');
+  }catch(err){
+    alert('解析失败：'+err.message);
+  }
+  e.target.value='';
+}
+
+/* ================= 启动 ================= */
+function setupPwa(){
+  if(typeof Blob==='undefined') return;
+  var man={name:'小红书创作工作台',short_name:'创作台',start_url:'.',display:'standalone',
+    background_color:'#F7F8FA',theme_color:'#FF2442',
+    icons:[{src:'./icon-192.png',sizes:'192x192',type:'image/png'},{src:'./icon-512.png',sizes:'512x512',type:'image/png'}]};
+  try{
+    var blob=new Blob([JSON.stringify(man)],{type:'application/manifest+json'});
+    var link=document.createElement('link');
+    link.rel='manifest'; link.href=URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  }catch(e){}
+}
+function renderAll(){
+  renderToday(); renderHots(); renderIdeas(); renderKanban(); renderPosts(); renderStats();
+  var n=countAll();
+  var tip=document.getElementById('tipbar');
+  if(n>=30){ tip.style.display='flex'; document.getElementById('tipText').textContent='数据已积累 '+n+' 条，建议导出备份'; }
+}
+seed(); setupPwa(); renderAll();
+</script>
+</body>
+</html>
