@@ -225,6 +225,24 @@ tr:hover td{background:#FAFBFC}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);flex-wrap:wrap;margin-top:8px;justify-content:center}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
 
+/* ===== Columns (账号栏目) ===== */
+.col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.col-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border-top:3px solid var(--col-c,#FF2442);display:flex;flex-direction:column;gap:10px}
+.col-name{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.col-name .bar{width:5px;height:18px;border-radius:3px;background:var(--col-c,#FF2442);flex:none}
+.col-desc{font-size:13px;color:var(--text-2);line-height:1.7}
+.col-rules{display:flex;flex-wrap:wrap;gap:6px}
+.col-rule{font-size:11.5px;background:#F4F5F7;color:var(--text-2);padding:3px 9px;border-radius:6px;border:1px dashed #E2E5EA}
+.col-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.col-stats b{color:var(--text)}
+.col-list{margin-top:2px;border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.col-item{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 9px;border-radius:8px;background:#FAFBFC}
+.col-item .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cloud-input{flex:1;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--text)}
+.cloud-input:focus{outline:none;border-color:var(--blue)}
+.cb-status{font-size:12.5px;line-height:1.7;color:var(--text-2);background:#F7F8FA;border-radius:8px;padding:8px 12px}
+
 /* ===== Modal ===== */
 .mask{position:fixed;inset:0;background:rgba(15,18,25,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 .mask.show{display:flex}
@@ -342,6 +360,10 @@ tr:hover td{background:#FAFBFC}
     <button class="tab" data-p="review" onclick="switchTab('review')">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       复盘数据
+    </button>
+    <button class="tab" data-p="columns" onclick="switchTab('columns')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      账号栏目
     </button>
   </nav>
 
@@ -469,6 +491,26 @@ tr:hover td{background:#FAFBFC}
     </section>
   </div>
 
+  <!-- ===== Panel: 账号栏目 ===== -->
+  <div class="panel" id="panel-columns">
+    <section class="card">
+      <div class="card-h">
+        <h2>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          账号栏目
+          <span class="sub">内容定位框架 · 每个选题自动归类</span>
+        </h2>
+        <div class="right">
+          <button class="btn btn-sm btn-soft" onclick="showColumnForm()">＋ 添加栏目</button>
+        </div>
+      </div>
+      <div class="col-grid" id="colGrid"></div>
+      <p style="font-size:12.5px;color:var(--text-3);margin-top:14px;line-height:1.8">
+        在「选题库」新建选题时选择所属栏目，选题就会自动归到对应栏目下；栏目卡的定位与必答问题可以随时「编辑」。
+      </p>
+    </section>
+  </div>
+
   <!-- ===== 双人同步助手 ===== -->
   <section class="card" id="syncCard">
     <div class="card-h">
@@ -520,6 +562,34 @@ tr:hover td{background:#FAFBFC}
     </p>
   </section>
 
+  <!-- ===== 云端同步（CloudBase） ===== -->
+  <section class="card" id="cloudCard">
+    <div class="card-h">
+      <h2>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+        云端同步（CloudBase）
+        <span class="sub">两人打开同一链接 · 数据实时同步</span>
+      </h2>
+      <div class="right">
+        <button class="btn btn-sm btn-blue" id="cbConnectBtn" onclick="connectCloud()">连接云端</button>
+      </div>
+    </div>
+    <div class="cb-status" id="cbStatus">未连接 · 填入环境 ID 后点「连接云端」</div>
+    <div class="form-row" style="margin-top:10px">
+      <input class="cloud-input" id="cbEnvId" placeholder="CloudBase 环境 ID（如 xhs-workbench-xxxxx）">
+      <button class="btn btn-sm btn-soft" onclick="saveEnvId()">保存 ID</button>
+    </div>
+    <div class="form-row" style="margin-top:10px">
+      <button class="btn btn-sm btn-green" onclick="cloudPush()">上传到云端</button>
+      <button class="btn btn-sm btn-soft" onclick="cloudPull(false)">从云端拉取</button>
+      <button class="btn btn-sm btn-gray" onclick="disconnectCloud()">断开</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-2);margin-top:10px;line-height:1.8">
+      连接后：你在工作台里的任何改动，<b>2 秒后自动上传云端</b>；对方刷新页面自动拉到最新。<br>
+      每人有自己的一份云端副本，系统自动按「最后保存时间」取最新 —— 以最后保存的人为准。<br>首次使用请先点一次「上传到云端」把现有数据备份上去。
+    </p>
+  </section>
+
   <div class="backup-note">
     数据保存在浏览器本地 · 建议定期「导出备份」到手机或网盘
     <br>
@@ -541,6 +611,9 @@ tr:hover td{background:#FAFBFC}
     </button>
     <button class="bn-item" data-p="review" onclick="switchTab('review')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>复盘
+    </button>
+    <button class="bn-item" data-p="columns" onclick="switchTab('columns')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>栏目
     </button>
   </div>
 </nav>
@@ -564,12 +637,33 @@ tr:hover td{background:#FAFBFC}
 /* ================= 数据层 ================= */
 var LS = {
   hotspots:'wb_xhs_hotspots', ideas:'wb_xhs_ideas', topics:'wb_xhs_topics',
-  posts:'wb_xhs_posts', stats:'wb_xhs_stats'
+  posts:'wb_xhs_posts', stats:'wb_xhs_stats', columns:'wb_xhs_columns'
 };
 var STAGE = ['构思中','写作中','待发布','已发布'];
 var STAGE_COLOR = ['#9CA3AF','#4E7FFF','#FF7A45','#00B578'];
 var T = '2026-08-06'; /* 演示基准日（示例数据以此对齐），真实使用按当天 */
 var modalCb = null;
+var DEFAULT_COLUMNS = [
+  {id:'col1',name:'钱往哪儿走',desc:'拆解热门公司、消费现象与科技产业链，讲清楚一门生意到底怎么运转',rules:['谁付钱','谁赚钱','壁垒是什么'],color:'#FF2442'},
+  {id:'col2',name:'两个金融女的分歧',desc:'同一个问题，两种视角碰撞：产业里的人看技术，金融的人看钱',rules:['CVC视角看技术和产业','券商/投研视角看现金流和商业化'],color:'#4E7FFF'},
+  {id:'col3',name:'研究员工作台',desc:'只做与你们定位相关的工具型内容，直接给方法、给框架、给模板',rules:['如何读财报','如何用AI消化40页研报'],color:'#00B578'}
+];
+function getColumns(){
+  var arr=get(LS.columns);
+  if(!arr || !arr.length){
+    arr=DEFAULT_COLUMNS.map(function(c){return JSON.parse(JSON.stringify(c));});
+    set(LS.columns,arr);
+  }
+  return arr;
+}
+function colName(id){
+  var c=getColumns().find(function(x){return x.id===id;});
+  return c?c.name:'';
+}
+function colColor(id){
+  var c=getColumns().find(function(x){return x.id===id;});
+  return c?c.color:'#FF2442';
+}
 
 function todayStr(){
   var d = new Date();
@@ -580,10 +674,11 @@ function nowStamp(){ return Date.now()+''+Math.floor(Math.random()*1000); }
 function uid(){ return 'id'+nowStamp(); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function get(k){ try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return [];} }
-function set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+function set(k,v){ localStorage.setItem(k,JSON.stringify(v)); if(window.CB && CB.connected && !CB.pulling) schedulePush(); }
 
 function seed(){
   if(localStorage.getItem('wb_xhs_seeded')) return;
+  getColumns(); /* 初始化默认栏目 */
   var h = T, d1='2026-08-05', d2='2026-08-02';
   set(LS.hotspots,[
     {id:uid(),title:'AI算力租赁涨价，产业链谁最受益？',heat:986,trend:'up',tag:'AI产业链',date:h,demo:true},
@@ -596,9 +691,9 @@ function seed(){
     {id:uid(),title:'我用 AI 写研报 1 个月，效率提升 60%',tag:'效率工具',source:'随手记',date:d2,note:'个人实测，数据要有截图佐证',demo:true}
   ]);
   set(LS.topics,[
-    {id:uid(),title:'AI芯片产业链全景图（信息图版）',stage:0,priority:'高',tag:'AI产业链',dueDate:'2026-08-08',date:h,demo:true},
-    {id:uid(),title:'打工人AI效率工具箱（上）',stage:1,priority:'中',tag:'效率工具',dueDate:h,date:'2026-08-05',demo:true},
-    {id:uid(),title:'结构化表达：周报这样写老板追着看',stage:2,priority:'高',tag:'职场技能',dueDate:'2026-08-05',date:'2026-08-01',demo:true},
+    {id:uid(),title:'AI芯片产业链全景图（信息图版）',stage:0,priority:'高',tag:'AI产业链',col:'col1',dueDate:'2026-08-08',date:h,demo:true},
+    {id:uid(),title:'打工人AI效率工具箱（上）',stage:1,priority:'中',tag:'效率工具',col:'col3',dueDate:h,date:'2026-08-05',demo:true},
+    {id:uid(),title:'结构化表达：周报这样写老板追着看',stage:2,priority:'高',tag:'职场技能',col:'col3',dueDate:'2026-08-05',date:'2026-08-01',demo:true},
     {id:uid(),title:'新手博主 7 天起号避坑指南',stage:3,priority:'中',tag:'运营',dueDate:'2026-08-03',date:'2026-07-28',demo:true}
   ]);
   set(LS.posts,[
@@ -702,7 +797,7 @@ function advanceTopic(id){
 
 /* ================= Tab 切换 ================= */
 function switchTab(p){
-  ['inspire','topics','posts','review'].forEach(function(k){
+  ['inspire','topics','posts','review','columns'].forEach(function(k){
     document.getElementById('panel-'+k).classList.toggle('active',k===p);
   });
   document.querySelectorAll('.tab,.bn-item').forEach(function(el){
@@ -802,6 +897,70 @@ function deleteIdea(id){
   },'删除');
 }
 
+/* ================= 账号栏目 ================= */
+function renderColumns(){
+  var cols=getColumns();
+  var topics=get(LS.topics);
+  var html=cols.map(function(c){
+    var items=topics.filter(function(t){return t.col===c.id;});
+    var cnt=[0,0,0,0];
+    items.forEach(function(t){ if(t.stage>=0&&t.stage<4) cnt[t.stage]++; });
+    var statsHtml=STAGE.map(function(s,i){
+      return cnt[i]>0 ? '<b>'+s+' '+cnt[i]+'</b>' : '<span>'+s+' 0</span>';
+    }).join(' · ');
+    var listHtml=items.slice(0,5).map(function(t){
+      return '<div class="col-item">'
+        +'<span class="kan-dot" style="background:'+STAGE_COLOR[t.stage]+'"></span>'
+        +'<span class="t">'+esc(t.title)+'</span>'
+        +'<span style="font-size:11px;color:var(--text-3)">'+STAGE[t.stage]+'</span></div>';
+    }).join('');
+    return '<div class="col-card" style="--col-c:'+c.color+'">'
+      +'<div class="col-name"><span class="bar"></span>'+esc(c.name)+'</div>'
+      +'<div class="col-desc">'+esc(c.desc)+'</div>'
+      +'<div class="col-rules">'+c.rules.map(function(r){return '<span class="col-rule">'+esc(r)+'</span>';}).join('')+'</div>'
+      +'<div class="col-stats">'+statsHtml+'</div>'
+      +'<div class="form-row" style="margin-top:4px">'
+      +'<button class="btn btn-sm btn-blue" onclick="showTopicForm(\''+c.id+'\')">＋ 新建选题</button>'
+      +'<button class="btn btn-sm btn-soft" onclick="editColumn(\''+c.id+'\')">编辑</button>'
+      +'<button class="btn btn-sm btn-gray" onclick="deleteColumn(\''+c.id+'\')">删</button>'
+      +'</div>'
+      +'<div class="col-list">'+(listHtml||'<div class="empty" style="padding:8px 0">还没有选题，点「新建选题」开始</div>')+'</div>'
+      +'</div>';
+  }).join('');
+  document.getElementById('colGrid').innerHTML=html;
+}
+function showColumnForm(){
+  var name=prompt('栏目名称：',''); if(name===null) return;
+  name=name.trim(); if(!name){ alert('栏目名称不能为空'); return; }
+  var desc=prompt('定位描述（一句话说明这个栏目做什么）：','')||'';
+  var rules=prompt('必答问题 / 固定结构（多个用「；」分隔）：','')||'';
+  var cols=getColumns();
+  var palette=['#FF2442','#4E7FFF','#00B578','#FF7A45','#7C5CFF','#D97706'];
+  cols.push({id:uid(),name:name,desc:desc,rules:rules.split(/[;；、]/).map(function(s){return s.trim();}).filter(Boolean),color:palette[cols.length%palette.length]});
+  set(LS.columns,cols); renderAll();
+}
+function editColumn(id){
+  var cols=getColumns();
+  var c=cols.find(function(x){return x.id===id;}); if(!c) return;
+  var name=prompt('栏目名称：',c.name); if(name===null) return;
+  var desc=prompt('定位描述：',c.desc)||'';
+  var rules=prompt('必答问题（用「；」分隔）：',c.rules.join('；'))||'';
+  c.name=name.trim(); c.desc=desc;
+  c.rules=rules.split(/[;；、]/).map(function(s){return s.trim();}).filter(Boolean);
+  set(LS.columns,cols); renderAll();
+}
+function deleteColumn(id){
+  var cols=getColumns();
+  var c=cols.find(function(x){return x.id===id;}); if(!c) return;
+  showModal('删除栏目','删除「'+c.name+'」后，该栏目下的选题不会被删除，只是不再关联栏目。确定吗？',function(){
+    set(LS.columns,cols.filter(function(x){return x.id!==id;}));
+    var topics=get(LS.topics);
+    topics.forEach(function(t){ if(t.col===id) t.col=''; });
+    set(LS.topics,topics);
+    renderAll();
+  },'删除');
+}
+
 /* ================= 选题看板 ================= */
 function renderKanban(){
   var arr=get(LS.topics);
@@ -823,6 +982,7 @@ function renderKanban(){
       html+='<div class="kan-card p'+s+(late?' overdue':'')+'">'
         +'<div class="kan-title">'+esc(t.title)+'</div>'
         +'<div class="kan-meta"><span class="pr '+t.priority+'">'+t.priority+'</span>'
+        +(t.col?'<span class="chip" style="background:'+colColor(t.col)+';color:#fff;border:none">'+esc(colName(t.col))+'</span>':'')
         +'<span class="chip">'+esc(t.tag||'未分类')+'</span>'+dueTxt+'</div>'
         +'<div class="kan-actions">';
       if(s>0) html+='<button class="icon-btn" onclick="moveTopic(\''+t.id+'\',-1)" title="上一步"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>';
@@ -835,14 +995,32 @@ function renderKanban(){
   }
   document.getElementById('kanban').innerHTML=html;
 }
-function showTopicForm(){
+function showTopicForm(colId){
   var title=prompt('选题标题：',''); if(title===null) return;
+  var col='';
+  if(colId){ col=colId; }
+  else{
+    var cols=getColumns();
+    var hint=cols.map(function(c,i){return (i+1)+'.'+c.name;}).join(' ');
+    var cin=prompt('所属栏目（'+hint+'；输入编号或名称，可留空）：','');
+    if(cin===null) return;
+    cin=cin.trim();
+    if(cin){
+      var n=parseInt(cin,10);
+      if(n>=1&&n<=cols.length) col=cols[n-1].id;
+      else{
+        var hit=cols.find(function(c){return c.name.indexOf(cin)>-1||cin.indexOf(c.name)>-1;});
+        if(hit) col=hit.id;
+      }
+    }
+  }
   var tag=prompt('标签：','')||'未分类';
   var pri=prompt('优先级（高/中/低）：','中'); pri=(pri==='高'||pri==='低')?pri:'中';
   var due=prompt('计划发布日（YYYY-MM-DD，可留空）：','');
   var arr=get(LS.topics);
-  arr.unshift({id:uid(),title:title.trim(),stage:0,priority:pri,tag:tag.trim(),dueDate:due||'',date:todayStr()});
+  arr.unshift({id:uid(),title:title.trim(),stage:0,priority:pri,tag:tag.trim(),col:col,dueDate:due||'',date:todayStr()});
   set(LS.topics,arr); renderAll();
+  switchTab('topics');
 }
 function moveTopic(id,step){
   var arr=get(LS.topics);
@@ -1049,9 +1227,9 @@ function deleteStat(id){
 
 /* ================= 备份 / 导入 / 清空 ================= */
 function exportData(){
-  var data={version:1,exportedAt:new Date().toISOString(),
+  var data={version:2,exportedAt:new Date().toISOString(),
     hotspots:get(LS.hotspots),ideas:get(LS.ideas),topics:get(LS.topics),
-    posts:get(LS.posts),stats:get(LS.stats)};
+    posts:get(LS.posts),stats:get(LS.stats),columns:getColumns()};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   var a=document.createElement('a');
   var d=new Date(),dm=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
@@ -1071,6 +1249,7 @@ function importData(e){
       if(data.topics) set(LS.topics,data.topics);
       if(data.posts) set(LS.posts,data.posts);
       if(data.stats) set(LS.stats,data.stats);
+      if(data.columns&&data.columns.length) set(LS.columns,data.columns);
       localStorage.setItem('wb_xhs_seeded','1');
       alert('导入成功！已恢复 '+countAll()+' 条数据。');
       renderAll();
@@ -1096,11 +1275,144 @@ function wipeAll(){
 }
 function hideTip(){ document.getElementById('tipbar').style.display='none'; }
 
+/* ================= 云端同步（CloudBase） ================= */
+var CB = {
+  COLL:'wb_sync', DOC:'all', ENV_KEY:'wb_xhs_envid',
+  app:null, db:null, connected:false, timer:null, pulling:false
+};
+function cbStatus(html){ var el=document.getElementById('cbStatus'); if(el) el.innerHTML=html; }
+function cbBtn(on){ var b=document.getElementById('cbConnectBtn'); if(b) b.textContent=on?'已连接':'连接云端'; }
+function getEnvId(){ return (localStorage.getItem(CB.ENV_KEY)||'').trim(); }
+function saveEnvId(){
+  var v=document.getElementById('cbEnvId').value.trim();
+  if(!v){ alert('请输入环境 ID'); return; }
+  localStorage.setItem(CB.ENV_KEY,v);
+  cbStatus('环境 ID 已保存，点「连接云端」开始同步');
+}
+function initCbInput(){ var i=document.getElementById('cbEnvId'); if(i) i.value=getEnvId(); }
+function loadCloudSdk(){
+  return new Promise(function(res,rej){
+    if(window.cloudbase){ return res(); }
+    var s=document.createElement('script');
+    s.src='./cloudbase-sdk.js';
+    s.onload=function(){ if(window.cloudbase){res();}else{rej(new Error('SDK 加载异常'));} };
+    s.onerror=function(){ rej(new Error('SDK 文件加载失败（cloudbase-sdk.js 需与页面同目录部署）')); };
+    document.head.appendChild(s);
+  });
+}
+async function connectCloud(silent){
+  if(CB.connected) return;
+  var envId=getEnvId();
+  if(!envId){ if(!silent) alert('请先填入 CloudBase 环境 ID 并保存'); return; }
+  cbStatus('正在连接云端…'); cbBtn(true);
+  try{
+    await loadCloudSdk();
+    CB.app=window.cloudbase.init({env:envId});
+    var authRes=await CB.app.auth.signInAnonymously();
+    if(authRes && authRes.error) throw new Error(authRes.error.message||'登录失败');
+    CB.db=CB.app.database();
+    CB.connected=true;
+    cbStatus('已连接云端（'+esc(envId)+'）· 数据将自动同步');
+    cloudPull(false); /* 连接后自动拉取最新 */
+  }catch(e){
+    CB.connected=false;
+    cbBtn(false);
+    cbStatus('连接失败：'+esc(e.message||e));
+    if(!silent){
+      alert('连接云端失败：'+(e.message||e)+'\n\n请确认：\n① 环境 ID 正确\n② 控制台已开启「匿名登录」\n③ 已创建数据库集合 wb_sync\n④ 页面域名已加入「安全来源」');
+    }
+  }
+}
+function cbPayload(){
+  return {version:2,exportedAt:new Date().toISOString(),
+    hotspots:get(LS.hotspots),ideas:get(LS.ideas),topics:get(LS.topics),
+    posts:get(LS.posts),stats:get(LS.stats),columns:getColumns()};
+}
+function cbMyUid(){
+  try{
+    var auth=CB.app.auth;
+    if(auth.currentUser && auth.currentUser.uid) return auth.currentUser.uid;
+    if(typeof auth.getLoginState==='function'){
+      var ls=auth.getLoginState();
+      if(ls && (ls.uid||ls.openid)) return ls.uid||ls.openid;
+    }
+  }catch(e){}
+  return '';
+}
+function cbUpsert(){
+  var payload=cbPayload();
+  var uid=cbMyUid();
+  if(!uid) return Promise.reject(new Error('无法获取用户身份，请断开重连'));
+  var col=CB.db.collection(CB.COLL);
+  return col.where({owner:uid}).limit(1).get().then(function(res){
+    var rows=(res&&res.data)?res.data:[];
+    var body={updatedAt:Date.now(),data:payload};
+    if(rows.length){ return col.doc(rows[0]._id).update(body); }
+    return col.add(Object.assign({owner:uid},body));
+  });
+}
+function cloudPush(){
+  if(!CB.connected){ alert('还没连接云端，先点「连接云端」'); return; }
+  cbStatus('正在上传到云端…');
+  cbUpsert().then(function(){
+    cbStatus('已同步到云端 '+new Date().toLocaleTimeString());
+  }).catch(function(e){
+    cbStatus('上传失败：'+esc(e.message||e));
+  });
+}
+function schedulePush(){
+  if(!CB.connected || CB.pulling) return;
+  if(CB.timer) clearTimeout(CB.timer);
+  CB.timer=setTimeout(function(){
+    CB.timer=null;
+    if(!CB.connected) return;
+    cbUpsert().catch(function(){});
+  },2000);
+}
+async function cloudPull(manual){
+  if(!CB.connected) return;
+  if(manual) cbStatus('正在从云端拉取…');
+  try{
+    var res=await CB.db.collection(CB.COLL).get();
+    var rows=(res && res.data)?res.data:[];
+    if(!rows.length){
+      if(manual) alert('云端还没有数据：先点「上传到云端」，把当前数据备份上去，对方才能拉到');
+      return;
+    }
+    rows.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
+    var d=rows[0].data;
+    if(!d || !d.hotspots) throw new Error('云端数据结构不匹配');
+    if(manual){
+      showModal('从云端拉取','将用云端最新数据覆盖本地当前数据，确定吗？（建议先导出备份）',function(){ applyCloudData(d); },'覆盖拉取');
+    }else{
+      applyCloudData(d);
+    }
+  }catch(e){
+    if(manual){ cbStatus('拉取失败：'+esc(e.message||e)); alert('拉取失败：'+e.message); }
+  }
+}
+function applyCloudData(d){
+  CB.pulling=true;
+  set(LS.hotspots,d.hotspots||[]); set(LS.ideas,d.ideas||[]);
+  set(LS.topics,d.topics||[]); set(LS.posts,d.posts||[]); set(LS.stats,d.stats||[]);
+  if(d.columns&&d.columns.length) set(LS.columns,d.columns);
+  CB.pulling=false;
+  localStorage.setItem('wb_xhs_seeded','1');
+  cbStatus('已拉取云端最新数据 '+new Date().toLocaleTimeString());
+  renderAll();
+}
+function disconnectCloud(){
+  CB.connected=false;
+  if(CB.timer){ clearTimeout(CB.timer); CB.timer=null; }
+  cbBtn(false);
+  cbStatus('已断开云端（数据仍保存在本地，可随时重连）');
+}
+
 /* ================= 双人同步 ================= */
 function buildSyncJson(){
-  return JSON.stringify({version:1,exportedAt:new Date().toISOString(),
+  return JSON.stringify({version:2,exportedAt:new Date().toISOString(),
     hotspots:get(LS.hotspots),ideas:get(LS.ideas),topics:get(LS.topics),
-    posts:get(LS.posts),stats:get(LS.stats)});
+    posts:get(LS.posts),stats:get(LS.stats),columns:getColumns()});
 }
 function copyAllData(){
   var txt=buildSyncJson();
@@ -1131,6 +1443,7 @@ function restoreFromText(){
       if(!data.hotspots) throw new Error('bad');
       set(LS.hotspots,data.hotspots); set(LS.ideas,data.ideas);
       set(LS.topics,data.topics); set(LS.posts,data.posts); set(LS.stats,data.stats);
+      if(data.columns&&data.columns.length) set(LS.columns,data.columns);
       localStorage.setItem('wb_xhs_seeded','1');
       alert('同步成功！已恢复 '+countAll()+' 条数据。');
       renderAll();
@@ -1147,10 +1460,16 @@ var CSV_META = {
   ideas:{key:'ideas',name:'灵感',headers:['标题','标签','来源','备注','日期'],
     toRow:function(x){return [x.title,x.tag||'',x.source||'',x.note||'',x.date];},
     fromRow:function(r){return {id:uid(),title:r[0],tag:r[1]||'未分类',source:r[2]||'随手记',note:r[3]||'',date:r[4]||todayStr()};}},
-  topics:{key:'topics',name:'选题',headers:['标题','阶段','优先级','标签','截止日','创建日期'],
-    toRow:function(x){return [x.title,STAGE[x.stage],x.priority||'中',x.tag||'',x.dueDate||'',x.date];},
+  topics:{key:'topics',name:'选题',headers:['标题','阶段','优先级','标签','栏目','截止日','创建日期'],
+    toRow:function(x){return [x.title,STAGE[x.stage],x.priority||'中',x.tag||'',x.col?colName(x.col):'',x.dueDate||'',x.date];},
     fromRow:function(r){var st=STAGE.indexOf(r[1]); if(st<0) st=0;
-      return {id:uid(),title:r[0],stage:st,priority:(r[2]==='高'||r[2]==='低')?r[2]:'中',tag:r[3]||'未分类',dueDate:r[4]||'',date:r[5]||todayStr()};}},
+      var col='';
+      if(r.length>6){
+        var cn=String(r[4]||'').trim();
+        if(cn){ var cc=getColumns().find(function(c){return c.name===cn;}); if(cc) col=cc.id; }
+      }
+      return {id:uid(),title:r[0],stage:st,priority:(r[2]==='高'||r[2]==='低')?r[2]:'中',tag:r[3]||'未分类',col:col,
+        dueDate:r.length>6?(r[5]||''):(r[4]||''),date:r.length>6?(r[6]||todayStr()):(r[5]||todayStr())};}},
   posts:{key:'posts',name:'发布记录',headers:['标题','平台','日期','状态','链接'],
     toRow:function(x){return [x.title,x.platform||'小红书',x.date,x.status||'已发布',x.link||''];},
     fromRow:function(r){return {id:uid(),title:r[0],platform:r[1]||'小红书',date:r[2]||todayStr(),status:r[3]||'已发布',link:r[4]||''};}},
@@ -1378,12 +1697,14 @@ function setupPwa(){
   }catch(e){}
 }
 function renderAll(){
-  renderToday(); renderHots(); renderIdeas(); renderKanban(); renderPosts(); renderStats();
+  renderToday(); renderHots(); renderIdeas(); renderKanban(); renderPosts(); renderStats(); renderColumns();
   var n=countAll();
   var tip=document.getElementById('tipbar');
   if(n>=30){ tip.style.display='flex'; document.getElementById('tipText').textContent='数据已积累 '+n+' 条，建议导出备份'; }
 }
 seed(); setupPwa(); renderAll();
+initCbInput();
+if(getEnvId()) connectCloud(true); /* 已配置过环境则自动重连 */
 </script>
 </body>
 </html>
